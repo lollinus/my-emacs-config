@@ -2946,6 +2946,18 @@ Used to see multiline flymake errors"
   :after consult
   :bind ([remap describe-symbol] . consult-symbol))
 
+(leaf bookmark-gt
+  :doc "Records-only bookmark manager"
+  :req "emacs-30.1"
+  :tag "hypermedia" "matching" "convenience" "emacs>=30.1"
+  :url "https://github.com/dmgerman/bookmark-gt"
+  :added "2026-11-16"
+  :emacs>= 30.1
+  :ensure t
+  :bind (("C-x r u" . bookmark-gt-create-url)  ; bookmark a URL
+         ("C-x r U" . bookmark-gt-update))     ; move a bookmark to point
+  :global-minor-mode t)
+
 (leaf rainbow-mode
   :doc "Colorize color names in buffers"
   :tag "faces"
