@@ -1720,7 +1720,7 @@ Used to see multiline flymake errors"
   :ensure t
   :after org
   :config
-  (org-babel-do-load-languages 'org-babel-load-languages '((verb . t)))
+  (org-babel-do-load-languages 'org-babel-load-languages (append org-babel-load-languages '((verb . t))))
   :defer-config
   ;; :bind-keymap does fails with error no such command veb-mode-map
   (keymap-set org-mode-map "C-c C-0" verb-command-map)
@@ -2650,6 +2650,23 @@ Used to see multiline flymake errors"
   (add-to-list 'org-latex-packages-alist '("" "listings"))
   (add-to-list 'org-latex-packages-alist '("" "xcolor")))
 
+(leaf ob-mermaid
+  :doc "Org-babel support for mermaid evaluation"
+  :tag "lisp"
+  :url "https://github.com/arnm/ob-mermaid"
+  :added "2026-11-16"
+  :ensure t
+  :config
+  (org-babel-do-load-languages 'org-babel-load-languages
+                               (append org-babel-load-languages '((mermaid . t))))
+  (setopt ob-mermaid-default-config-file (expand-file-name "mermaid-config.json" user-emacs-directory))
+  ;; mmdc's own puppeteer-managed Chromium (~/.cache/puppeteer/chrome) segfaults
+  ;; on launch here; point it at the system Chrome (already used for PDF export
+  ;; in export-report.el) instead.
+  (when-let* ((system-chrome (executable-find "google-chrome")))
+    (setenv "PUPPETEER_EXECUTABLE_PATH" system-chrome))
+  )
+
 (leaf engrave-faces
   :doc "Convert font-lock faces to other formats"
   :req "emacs-27.1"
@@ -2778,6 +2795,15 @@ Used to see multiline flymake errors"
   :ensure t
   :after deflate)
 
+(leaf mermaid-mode
+  :doc "Major mode for working with mermaid graphs"
+  :req "emacs-25.3"
+  :tag "processes" "tools" "graphs" "mermaid" "emacs>=25.3"
+  :url "https://github.com/abrochard/mermaid-mode"
+  :added "2026-11-16"
+  :emacs>= 25.3
+  :ensure t)
+
 (use-package markdown-ts-mode
   :mode ("\\.md\\'" . markdown-ts-mode)
   :init
@@ -2820,6 +2846,16 @@ Used to see multiline flymake errors"
   :bind (:map markdown-ts-mode-map
          ("C-c t w" . markdown-table-wrap)
          ("C-c t u" . markdown-table-wrap-unwrap)))
+
+(leaf markdown-mermaid
+  :doc "Preview Mermaid code blocks in Markdown"
+  :req "emacs-26.1" "markdown-mode-2.3"
+  :tag "diagrams" "mermaid" "tools" "markdown" "emacs>=26.1"
+  :url "https://github.com/pasunboneleve/markdown-mermaid"
+  :added "2026-11-16"
+  :emacs>= 26.1
+  :ensure t
+  :after markdown-mode)
 
 (leaf doxymacs
   :doc "Emacs integration with Doxygen."
