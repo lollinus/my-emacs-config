@@ -1247,6 +1247,9 @@
   :setq (magit-define-global-key-bindings . t)
   :defer-config
   (add-to-list 'magit-process-find-password-functions 'magit-process-password-auth-source)
+  :custom (magit-repository-directories .
+                                        '(("~/.emacs.d" . 0)
+                                          ("~/projects" . 1)))
   )
 
 (leaf magit-browse-commit
@@ -1259,6 +1262,16 @@
   :ensure t
   :after magit
   :bind (:magit-blame-mode-map ("M-o" . magit-browse-commit-at-point)))
+
+(leaf multi-magit
+  :doc "Multi-repo support for Magit."
+  :req "emacs-25.1" "magit-3.3.0" "dash-2.11.0"
+  :tag "magit" "vc" "tools" "git" "emacs>=25.1"
+  :url "https://github.com/luismbo/multi-magit"
+  :added "2026-12-03"
+  :emacs>= 25.1
+  :ensure t
+  :after magit)
 
 (use-package consult-magit
   :ensure t

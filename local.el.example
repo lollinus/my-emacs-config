@@ -30,6 +30,11 @@
 ;;         (agent-shell-make-environment-variables
 ;;          "GITHUB_ENTERPRISE_URL" "https://your-ghe-host.com")))
 
+;;; Magit repository roots
+;; Add machine-specific repository roots here as needed:
+;; (with-eval-after-load 'magit
+;;   (add-to-list 'magit-repository-directories '("~/path/to/repository-parent" . 0)))
+
 ;;; Tree-sitter grammar ABI workaround
 ;; If this machine's Emacs was built against libtree-sitter < 0.24 (e.g. Ubuntu
 ;; 24.04 system package 0.20.8), grammars from HEAD or recent tags emit ABI 15
