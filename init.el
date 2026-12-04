@@ -398,6 +398,23 @@
           c-ts-base-mode-hook prog-mode-hook)
          . display-line-numbers-mode))
 
+(leaf hl-line
+  :doc "highlight the current line"
+  :tag "builtin"
+  :added "2026-12-03"
+  :custom (global-hl-line-sticky-flag . t)
+  :global-minor-mode t)
+
+(leaf dim-line-numbers
+  :doc "Dim line numbers in inactive windows"
+  :req "emacs-27.1"
+  :tag "convenience" "faces" "emacs>=27.1"
+  :url "https://github.com/mkleehammer/dim-line-numbers"
+  :added "2026-12-03"
+  :emacs>= 27.1
+  :ensure t
+  :global-minor-mode t)
+
 ;; (use-package afterglow
 ;;   :ensure t
 ;;   :config
