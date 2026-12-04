@@ -3208,6 +3208,16 @@ Used to see multiline flymake errors"
   (with-eval-after-load 'speedbar
     (material-icons-speedbar-icons-mode 1)))
 
+(leaf lucide-toolbar
+  :doc "Flat Lucide SVG icons for the tool bar"
+  :req "emacs-29.1"
+  :tag "frames" "faces" "convenience" "emacs>=29.1"
+  :url "https://github.com/shogi-dojo/lucide-toolbar"
+  :added "2026-12-03"
+  :emacs>= 29.1
+  :ensure t
+  :global-minor-mode t)
+
 (leaf sideline
   :doc "Show information on the side"
   :req "emacs-28.1" "ht-2.4"
