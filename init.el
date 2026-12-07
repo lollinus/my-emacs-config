@@ -1824,6 +1824,19 @@ Used to see multiline flymake errors"
            )
   )
 
+(leaf emeld
+  :doc "Meld-Inspired Local Diff."
+  :req "emacs-27.1" "transient-0.3.0"
+  :tag "tools" "files" "emacs>=27.1"
+  :url "https://github.com/captainflasmr/emeld"
+  :added "2026-12-07"
+  :emacs>= 27.1
+  :ensure t
+  :bind
+  ("C-c z a" . #'emeld-mark-dir-a)
+  ("C-c z c" . #'emeld-compare-marked-dirs)
+  )
+
 (leaf highlight-indent-guides
   :doc "Minor mode to highlight indentation"
   :req "emacs-26.1"
