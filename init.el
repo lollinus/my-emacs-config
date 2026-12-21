@@ -2630,6 +2630,15 @@ Used to see multiline flymake errors"
   :custom (org-relative-date-extra-format . " %yW%V")
   :global-minor-mode global-org-relative-date-mode)
 
+(leaf as-org
+  :doc "Edit Markdown as Org and Org as Markdown"
+  :req "emacs-29.1"
+  :tag "convenience" "outlines" "text" "emacs>=29.1"
+  :url "https://github.com/agzam/as-org.el"
+  :added "2026-12-21"
+  :emacs>= 29.1
+  :ensure t)
+
 (leaf burnish
   :doc "Automate Org export and view."
   :req "emacs-30.1"
