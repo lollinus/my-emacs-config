@@ -2815,6 +2815,22 @@ Used to see multiline flymake errors"
   (org-tempus-dconf-path . "/org/gnome/shell/extensions/simple-message/message")
   )
 
+(leaf grove
+  :doc "Obsidian-like Org and Markdown notes"
+  :req "emacs-29.1"
+  :tag "tools" "outlines" "notes" "emacs>=29.1"
+  :url "https://github.com/jonathanchu/grove"
+  :added "2026-12-21"
+  :emacs>= 29.1
+  :ensure t
+  ;; :bind-keymap ("C-c n" . grove-command-map)
+  :defer-config
+  ;; :bind-keymap does fails with error no such command veb-mode-map
+  (keymap-global-set "C-c n" grove-command-map)
+  :custom
+  (grove-directory . "~/notes/")
+  :global-minor-mode (global-grove-mode . t))
+
 (leaf latex-to-svg-for-org
   :doc "Preview Org LaTeX math as SVG"
   :req "emacs-29.1" "latex-to-svg-frontend-0.11.0"
