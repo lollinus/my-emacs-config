@@ -1648,6 +1648,23 @@ Used to see multiline flymake errors"
   :hook
   ((prog-mode-hook text-mode-hook) . flymake-codespell-setup-backend))
 
+(leaf lsp-ltex-plus
+  :doc "Grammar and spell checking for LaTeX, Markdown, Org and more"
+  :req "emacs-29.1"
+  :tag "convenience" "spelling" "grammar" "lsp" "emacs>=29.1"
+  :url "https://github.com/ltex-plus/emacs-ltex-plus"
+  :added "2026-12-21"
+  :emacs>= 29.1
+  :ensure t
+  ;; :defer t
+  ;; :init
+  ;; ;; If you do not call `lsp-ltex-plus-enable-for-modes', uncomment the
+  ;; ;; next line, so that a project's `.dir-locals.el' applies without a prompt.
+  ;; ;; (lsp-ltex-plus-register-safe-variables)
+  :config
+  (lsp-ltex-plus-enable-for-modes)
+  :mason ("ltex-ls-plus" "ltex-ls-plus"))
+
 (leaf python
   :doc "Python's flying circus support for Emacs"
   :tag "builtin"
