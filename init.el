@@ -870,6 +870,21 @@
   ;; (keymap-unset minibuffer-local-completion-map "SPC")
   )
 
+(leaf orderless
+  :doc "Completion style for matching regexps in any order"
+  :req "emacs-27.1" "compat-31"
+  :tag "completion" "matching" "emacs>=27.1"
+  :url "https://github.com/oantolin/orderless"
+  :added "2026-12-21"
+  :emacs>= 27.1
+  :ensure t
+  :after compat
+  :custom
+  (completion-styles . '(orderless basic))
+  (completion-category-overrides . '((file (styles partial-completion))))
+  (completion-pcm-leading-wildcard . t) ;; Emacs 31: partial-completion behaves like substring
+  )
+
 (leaf consult-dir
   :doc "Insert paths into the minibuffer prompt"
   :req "emacs-26.1" "project-0.3.0" "consult-2.0"
