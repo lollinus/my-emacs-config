@@ -955,6 +955,18 @@
   :ensure t
   :global-minor-mode preview-tab-mode)
 
+(leaf ilist-plus
+  :doc "Rich outline sidebar driven off of imenu."
+  :req "emacs-31.1"
+  :tag "tools" "outlines" "convenience" "emacs>=31.1"
+  :url "https://github.com/benleis1/ilist-plus"
+  :added "2026-12-21"
+  :emacs>= 31.1
+  :ensure t
+  :global-minor-mode t
+  :custom ((ilist-plus-tree-style . 'curved)
+           (ilist-plus-auto-resize . t)))
+
 (leaf embark-consult
   :doc "Consult integration for Embark"
   :req "emacs-28.1" "compat-30" "embark-1.1" "consult-1.8"
