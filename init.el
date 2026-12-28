@@ -2545,34 +2545,59 @@ Used to see multiline flymake errors"
   (project-terminal-shell . 'vterm) ;; Shell backend (eshell or vterm)
 )
 
-(use-package termint
+(leaf termint
+  :if (executable-find "copilot")
   :ensure t
-  :demand t
+  :preface
+  (defun kb/termint-copilot-start ()
+    "Lazy-load `termint' on first run and launch Copilot."
+    (interactive)
+    (require 'termint)
+    (call-interactively #'termint-copilot-start))
+
+  (defun kb/termint-copilot-prefix ()
+    "Lazy-load `termint' on first prefix press and re-trigger `C-c O'."
+    (interactive)
+    (require 'termint)
+    ;; Re-push `C-c O` onto the input queue so Emacs reads it as a prefix key
+    (setq unread-command-events
+          (append (listify-key-sequence (this-command-keys))
+                  unread-command-events)))
+
+  :bind (("C-c o" . kb/termint-copilot-start)
+         ("C-c O" . kb/termint-copilot-prefix))
   :config
   (message "*** Configure copilot termint")
   (setopt termint-backend 'ghostel)
-  (termint-define "copilot" "copilot" :bracketed-paste-p t
-                  ;; In most cases, there is no need to configure
-                  ;; :send-delayed-final-ret; the default value suffices.
-                  ;; However, for claude-code, it should be explicitly set to t.
+  (termint-define "copilot" "copilot"
+                  :bracketed-paste-p t
                   :send-delayed-final-ret t
                   :source-syntax "@{{file}}")
+  (keymap-global-set "C-c o" #'termint-copilot-start)
+  (keymap-global-set "C-c O" termint-copilot-map))
 
+(leaf termint
+  :if (executable-find "kiro-cli")
+  :ensure t
+  :preface
+  (defun kb/termint-kiro-start ()
+    "Lazy-load `termint' on first run and launch Kiro."
+    (interactive)
+    (require 'termint)
+    (call-interactively #'termint-kiro-start))
+  :bind ("C-c k" . kb/termint-kiro-start)
+  :config
+  (message "*** Configure kiro termint")
+  (setopt termint-backend 'ghostel)
   (termint-define "kiro" "kiro-cli" :bracketed-paste-p t
                   ;; In most cases, there is no need to configure
                   ;; :send-delayed-final-ret; the default value suffices.
                   ;; However, for claude-code, it should be explicitly set to t.
                   :send-delayed-final-ret t
                   :source-syntax "@{{file}}")
-
-  :bind (
-         ("C-c o" . termint-copilot-start)
-         ("C-c k" . termint-kiro-start)
-         )
-  :bind-keymap
-  ("C-c O" . termint-copilot-map)
-  ("C-c K" . termint-kiro-map)
-  )
+  ;; Rebind C-c k directly to the generated function and bind the keymap
+  (keymap-global-set "C-c k" #'termint-kiro-start)
+  (keymap-global-set "C-c K" termint-kiro-map))
 
 (use-package emamux
   :ensure t
