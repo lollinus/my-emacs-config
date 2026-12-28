@@ -2849,12 +2849,6 @@ Used to see multiline flymake errors"
   :added "2026-09-29"
   :ensure t)
 
-(use-package doing
-  :ensure t
-  :bind-keymap ("C-c v" . doing-command-map)
-  :custom
-  (doing-directory "~/projects/documents/"))
-
 (leaf org-tempus
   :disabled t
   :doc "Enhance Org time tracking"
