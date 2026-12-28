@@ -2880,10 +2880,7 @@ Used to see multiline flymake errors"
   :added "2026-12-21"
   :emacs>= 29.1
   :ensure t
-  ;; :bind-keymap ("C-c n" . grove-command-map)
-  :defer-config
-  ;; :bind-keymap does fails with error no such command veb-mode-map
-  (keymap-global-set "C-c n" grove-command-map)
+  :bind-keymap ("C-c n" . grove-command-map)
   :custom
   (grove-directory . "~/notes/")
   :global-minor-mode (global-grove-mode . t))
