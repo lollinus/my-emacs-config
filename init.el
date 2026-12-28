@@ -415,25 +415,26 @@
   :ensure t
   :global-minor-mode t)
 
-;; (use-package afterglow
-;;   :ensure t
-;;   :config
-;;   (afterglow-mode t)
-;;   ;; Optional customizations
-;;   (setopt afterglow-default-duration 0.5)
-;;   (setopt afterglow-default-face 'hl-line)
-;;   ;; Add triggers as needed
-;;   (afterglow-add-triggers
-;;    '((evil-previous-visual-line :thing line :width 5 :duration 0.2)
-;;      (evil-next-visual-line :thing line :width 5 :duration 0.2)
-;;      (previous-line :thing line :duration 0.2)
-;;      (next-line :thing line :duration 0.2)
-;;      (eval-buffer :thing window :duration 0.2)
-;;      (eval-defun :thing defun :duration 0.2)
-;;      (eval-expression :thing sexp :duration 1)
-;;      (eval-last-sexp :thing sexp :duration 1)
-;;      (my-function :thing my-region-function :duration 0.5
-;;                   :face 'highlight))))
+(leaf afterglow
+  :ensure t
+  :global-minor-mode t
+  :custom
+  ;; Optional customizations
+  (afterglow-default-duration . 0.5)
+  (afterglow-default-face . 'hl-line)
+  :config
+  ;; Add triggers as needed
+  (afterglow-add-triggers
+   '((evil-previous-visual-line :thing line :width 5 :duration 0.2)
+     (evil-next-visual-line :thing line :width 5 :duration 0.2)
+     (previous-line :thing line :duration 0.2)
+     (next-line :thing line :duration 0.2)
+     (eval-buffer :thing window :duration 0.2)
+     (eval-defun :thing defun :duration 0.2)
+     (eval-expression :thing sexp :duration 1)
+     (eval-last-sexp :thing sexp :duration 1)
+     (my-function :thing my-region-function :duration 0.5
+                  :face 'highlight))))
 
 (use-package popterm
   :ensure t
