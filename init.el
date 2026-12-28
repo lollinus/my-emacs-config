@@ -1687,17 +1687,24 @@ Used to see multiline flymake errors"
   :defun (treesit-ready-p . treesit)
   :preface
   (defun kb/python-flymake-setup ()
-    "Enable flymake with flake8 if available, otherwise disable python-flymake backend."
-    (if (executable-find "flake8")
-        (setq-local python-flymake-command '("flake8" "-"))
-      (remove-hook 'flymake-diagnostic-functions #'python-flymake t)))
+    "Disable Python's built-in Flymake backend in favor of Eglot."
+    (remove-hook 'flymake-diagnostic-functions #'python-flymake t))
+  ;; (defun kb/python-flymake-setup ()
+  ;;   "Enable flymake with flake8 if available, otherwise disable python-flymake backend."
+  ;;   (if (executable-find "flake8")
+  ;;       (setq-local python-flymake-command '("flake8" "-"))
+  ;;     (remove-hook 'flymake-diagnostic-functions #'python-flymake t)))
   :init (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode))
   :config
   (with-eval-after-load 'eglot
     (add-to-list 'eglot-server-programs '(python-ts-mode . ("pylsp")))
     (add-to-list 'eglot-server-programs '(python-mode . ("pylsp"))))
   (setq-default eglot-workspace-configuration
-                '((:pylsp . (:configurationSources ["flake8"] :plugins (:pycodestyle (:enabled nil) :mccabe (:enabled nil) :flake8 (:enabled t))))))
+                '((:pylsp . (:configurationSources ["flake8"]
+                             :plugins (:pycodestyle (:enabled nil)
+                                       :mccabe (:enabled nil)
+                                       :flake8 (:enabled t
+                                                :maxLineLength 79))))))
 
   :treesit-src (python "https://github.com/tree-sitter/tree-sitter-python")
   :treesit python
