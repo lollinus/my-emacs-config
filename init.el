@@ -552,15 +552,6 @@
 ;;   ("C-c b" . sidebuf-select-window)
 ;;   )
 
-(leaf shannon-max
-  :doc "Analyze your keybindings with information theory"
-  :req "emacs-29.1"
-  :tag "emacs>=29.1"
-  :url "https://github.com/sstraust/shannonmax"
-  :added "2026-05-13"
-  :emacs>= 29.1
-  :ensure t)
-
 (use-package auto-side-windows
   :ensure t
   :custom
